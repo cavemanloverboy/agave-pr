@@ -127,6 +127,7 @@ members = [
 ]
 
 exclude = [
+    "sbpf-jit-opt",
     "ci/xtask",
     "dev-bins",
     "programs/sbf",
@@ -624,6 +625,8 @@ lto = "fat"
 codegen-units = 1
 
 [patch.crates-io]
+# JIT optimization experiment: vendored solana-sbpf 0.29.0 with memory-access fast paths.
+solana-sbpf = { path = "sbpf-jit-opt" }
 blstrs = { git = "https://github.com/anza-xyz/blstrs", rev = "a1faffa3420bdaf4102425c43f00cdd815d4f145" }
 # for details, see https://github.com/anza-xyz/crossbeam/commit/5ee1c6ec671d94db14ed9238eb99e59a84555aad
 crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "5ee1c6ec671d94db14ed9238eb99e59a84555aad" }
